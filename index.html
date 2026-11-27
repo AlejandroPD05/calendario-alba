@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d241d">
+  <meta name="robots" content="noindex">
+  <title>Calendario de adviento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=1">
+</head>
+<body>
+  <canvas class="nieve" id="nieve" aria-hidden="true"></canvas>
+
+  <!-- Portada: la puerta de entrada -->
+  <div class="portada" id="portada">
+    <div class="portada-fondo" id="portada-fondo"></div>
+    <div class="guirnalda" data-guirnalda></div>
+    <span class="rama rama-izq" data-rama></span>
+    <span class="rama rama-der" data-rama></span>
+    <div class="colinas" data-colinas></div>
+
+    <p class="portada-ante" id="portada-ante"></p>
+    <h1 class="portada-titulo">Algo te espera<br>dentro</h1>
+    <button class="puertona" id="puertona" type="button" aria-label="Abrir la puerta">
+      <span class="puertona-luz"></span>
+      <span class="puertona-hoja">
+        <svg class="nieve-arco" data-nieve-arco viewBox="0 0 300 460" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <span class="corona" data-corona></span>
+        <span class="placa" id="placa"></span>
+        <span class="pomo"></span>
+      </span>
+    </button>
+    <p class="portada-pista">Toca la puerta</p>
+  </div>
+
+  <div class="decor-pagina" aria-hidden="true">
+    <div class="guirnalda" data-guirnalda></div>
+    <span class="rama rama-izq" data-rama></span>
+    <span class="rama rama-der" data-rama></span>
+  </div>
+
+  <main class="pagina" id="pagina">
+    <header class="cabecera" id="cabecera">
+      <p class="antetitulo" id="antetitulo"></p>
+      <h1 class="nombre" id="nombre"></h1>
+      <p class="bienvenida" id="bienvenida"></p>
+      <p class="firma" id="firma"></p>
+      <p class="estado" id="estado" aria-live="polite"></p>
+    </header>
+
+    <section class="rejilla" id="rejilla" aria-label="Días del calendario"></section>
+  </main>
+
+  <div class="colinas colinas-pie" data-colinas></div>
+
+  <dialog class="sorpresa" id="sorpresa" aria-labelledby="sorpresa-titulo">
+    <article class="tarjeta">
+      <button class="cerrar" type="button" id="cerrar" aria-label="Cerrar">×</button>
+      <p class="tarjeta-dia" id="sorpresa-dia"></p>
+      <h2 class="tarjeta-titulo" id="sorpresa-titulo"></h2>
+      <img class="tarjeta-foto" id="sorpresa-foto" alt="" hidden>
+      <p class="tarjeta-mensaje" id="sorpresa-mensaje"></p>
+      <a class="tarjeta-enlace" id="sorpresa-enlace" target="_blank" rel="noopener" hidden></a>
+    </article>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="contenido.js?v=1"></script>
+  <script src="decor.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
