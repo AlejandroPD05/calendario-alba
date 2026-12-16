@@ -466,6 +466,7 @@ body:not(.listo) { overflow: hidden; }
   text-decoration: none;
   font-weight: 500;
 }
+.tarjeta-enlace + .tarjeta-enlace:not([hidden]) { display: block; width: fit-content; margin: 12px auto 0; }
 .tarjeta-enlace:hover { background: var(--rojo-osc); }
 
 /* ── Aviso flotante ───────────────────────── */

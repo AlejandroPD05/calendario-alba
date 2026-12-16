@@ -7,6 +7,7 @@
 //    foto        ruta a una imagen, p. ej. "fotos/04.jpg" (opcional)
 //    enlace      URL de una canción, vídeo, reserva… (opcional)
 //    textoEnlace texto del botón del enlace (opcional)
+//    enlace2, textoEnlace2   un segundo botón, debajo del primero (opcional)
 //    icono       un emoji que se ve dentro de la puerta ya abierta
 // ─────────────────────────────────────────────────────────────
 
@@ -109,9 +110,11 @@ window.CALENDARIO = {
     17: {
       icono: "🎂",
       titulo: "Feliz cumpleaños, Alba",
-      mensaje: "Hoy tocaban flores, y como no te las puedo dar en mano, te he hecho un ramo letra a letra.\n\nÁbrelo y toca las flores.\n\nY el vale sigue en pie: la próxima vez que nos veamos te espero con unas de verdad. Tú eliges cuáles. Yo hago como que sé de flores.",
+      mensaje: "Hoy tocaban flores, y como no te las puedo dar en mano, te he hecho un ramo letra a letra.\n\nÁbrelo y toca las flores.\n\nY el vale sigue en pie: la próxima vez que nos veamos te espero con unas de verdad. Tú eliges cuáles. Yo hago como que sé de flores.\n\nHay un segundo regalo: sushiDuo, para contar quién come más piezas cuando vayamos de sushi. Solo cabemos dos: tú y yo.",
       enlace: "https://alejandropd05.github.io/ramo-alba/",
       textoEnlace: "Abrir tu ramo 💐",
+      enlace2: "https://sushiduo-d13cd.web.app/",
+      textoEnlace2: "Abrir sushiDuo 🍣",
     },
     18: {
       icono: "📅",

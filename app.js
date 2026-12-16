@@ -201,6 +201,18 @@
   }
 
   // ── Tarjeta ────────────────────────────────
+  // Segundo botón opcional (enlace2): una copia del primero, justo debajo
+  const segundoEnlace = $("sorpresa-enlace").cloneNode();
+  segundoEnlace.id = "sorpresa-enlace-2";
+  $("sorpresa-enlace").after(segundoEnlace);
+
+  const ponerEnlace = (a, url, texto) => {
+    a.hidden = !url;
+    if (!url) return;
+    a.href = url;
+    a.textContent = texto || "Abrir";
+  };
+
   const mostrar = (n) => {
     const dia = datos.dias[n] || { titulo: "Sorpresa" };
     $("sorpresa-dia").textContent = `Día ${n} · ${n} de diciembre`;
@@ -213,12 +225,8 @@
     foto.onload = () => { foto.hidden = false; };
     if (dia.foto) foto.src = dia.foto; else foto.removeAttribute("src");
 
-    const enlace = $("sorpresa-enlace");
-    enlace.hidden = !dia.enlace;
-    if (dia.enlace) {
-      enlace.href = dia.enlace;
-      enlace.textContent = dia.textoEnlace || "Abrir";
-    }
+    ponerEnlace($("sorpresa-enlace"), dia.enlace, dia.textoEnlace);
+    ponerEnlace(segundoEnlace, dia.enlace2, dia.textoEnlace2);
     dialogo.showModal();
   };
 
@@ -269,12 +277,13 @@
         t.append(img);
       }
       t.append(el("p", "tarjeta-mensaje", dia.mensaje || ""));
-      if (dia.enlace) {
-        const a = el("a", "tarjeta-enlace", dia.textoEnlace || "Abrir");
-        a.href = dia.enlace;
+      for (const [url, texto] of [[dia.enlace, dia.textoEnlace], [dia.enlace2, dia.textoEnlace2]]) {
+        if (!url) continue;
+        const a = el("a", "tarjeta-enlace", texto || "Abrir");
+        a.href = url;
         a.target = "_blank";
         a.rel = "noopener";
-        t.append(a, el("p", "revision-url", dia.enlace));
+        t.append(a, el("p", "revision-url", url));
       }
       lista.append(t);
     }
